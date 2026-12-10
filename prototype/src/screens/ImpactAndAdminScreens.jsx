@@ -9,9 +9,11 @@ import {
   X,
 } from 'lucide-react';
 import { StatusBadge } from '../components/StatusBadge';
+import { useLanguage } from '../context/LanguageContext';
 import { IMPACT_DONATION_D204 } from '../data/mockData';
 
 export function ImpactDashboardScreen({ verifiedDeliveryBonus = 0 }) {
+  const { t } = useLanguage();
   const [selectedId, setSelectedId] = useState('D-204');
   const [reportPreview, setReportPreview] = useState(false);
 
@@ -23,16 +25,16 @@ export function ImpactDashboardScreen({ verifiedDeliveryBonus = 0 }) {
       <div className="page-header">
         <div>
           <span className="badge badge-neutral" style={{ marginBottom: 6 }}>
-            Impact workspace
+            {t('impactWsBadge')}
           </span>
-          <h1 className="page-title">Impact · Verified outcomes</h1>
+          <h1 className="page-title">{t('impactTitle')}</h1>
           <p className="page-subtitle">
-            Only verified deliveries count as confirmed impact. Listed, allocated and collected stay separate.
+            {t('impactSub')}
           </p>
         </div>
         <button type="button" className="btn btn-primary" onClick={() => setReportPreview(true)}>
           <Download size={17} aria-hidden="true" />
-          <span>Download impact report</span>
+          <span>{t('downloadImpactReport')}</span>
         </button>
       </div>
 
@@ -40,21 +42,21 @@ export function ImpactDashboardScreen({ verifiedDeliveryBonus = 0 }) {
       <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
           <strong style={{ fontSize: '1.05rem' }}>Donation #{d.id} · {d.title} (EXAMPLE)</strong>
-          <span className="badge badge-neutral">CSR / Audit Ready</span>
+          <span className="badge badge-neutral">{t('csrAuditReady')}</span>
         </div>
 
         <div className="grid-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))' }}>
           <div className="card-muted">
             <div className="num" style={{ fontSize: '1.4rem', fontWeight: 800 }}>{d.listed}</div>
-            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Listed (not impact)</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('listedNotImpact')}</div>
           </div>
           <div className="card-muted">
             <div className="num" style={{ fontSize: '1.4rem', fontWeight: 800 }}>{d.allocated}</div>
-            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Allocated (not impact)</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('allocatedNotImpact')}</div>
           </div>
           <div className="card-muted">
             <div className="num" style={{ fontSize: '1.4rem', fontWeight: 800 }}>{d.collected}</div>
-            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Collected (not yet)</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('collectedNotYet')}</div>
           </div>
           <div
             className="card-muted"
@@ -64,7 +66,7 @@ export function ImpactDashboardScreen({ verifiedDeliveryBonus = 0 }) {
               {verifiedTotal}
             </div>
             <div style={{ fontSize: '0.8rem', color: 'var(--status-accept-text)', fontWeight: 700 }}>
-              Verified delivered
+              {t('verifiedDelivered')}
             </div>
           </div>
           <div
@@ -75,7 +77,7 @@ export function ImpactDashboardScreen({ verifiedDeliveryBonus = 0 }) {
               ~{verifiedTotal}
             </div>
             <div style={{ fontSize: '0.8rem', color: 'var(--status-restrict-text)', fontWeight: 700 }}>
-              Est. meals (label est.)
+              {t('estMealsLabel')}
             </div>
           </div>
         </div>
@@ -83,7 +85,7 @@ export function ImpactDashboardScreen({ verifiedDeliveryBonus = 0 }) {
 
       <div className="grid-2">
         <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <h2 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800 }}>Where it went</h2>
+          <h2 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800 }}>{t('whereItWent')}</h2>
           {d.recipients.map((r) => (
             <div
               key={r.name}
@@ -102,7 +104,7 @@ export function ImpactDashboardScreen({ verifiedDeliveryBonus = 0 }) {
         </div>
 
         <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <h2 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800 }}>Donation history</h2>
+          <h2 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800 }}>{t('donationHistory')}</h2>
           {[
             { id: 'D-204', label: 'D-204 · Frozen steak (200 packs)' },
             { id: 'D-118', label: 'D-118 · Chilled yoghurt (120 cups)' },
@@ -163,6 +165,7 @@ Audit Trail: Two-stage PIN/QR verified · No recipient personal data included.`}
 }
 
 export function GamificationScreen({ mode = 'donor', bonusPts = 0 }) {
+  const { t } = useLanguage();
   const [view, setView] = useState(mode === 'volunteer' ? 'volunteer' : 'donor');
   const [showShareCard, setShowShareCard] = useState(false);
 
@@ -200,9 +203,9 @@ export function GamificationScreen({ mode = 'donor', bonusPts = 0 }) {
       <div className="page-header">
         <div>
           <span className="badge badge-neutral" style={{ marginBottom: 6 }}>
-            {isDonor ? 'Rewards · Donor' : 'Rewards · Volunteer'}
+            {t('rewards')} · {isDonor ? t('role_donor') : t('role_volunteer')}
           </span>
-          <h1 className="page-title">Rewards · {isDonor ? 'Donor view' : 'Volunteer view'}</h1>
+          <h1 className="page-title">{isDonor ? t('rewardsTitleDonor') : t('rewardsTitleVol')}</h1>
           <p className="page-subtitle">
             {isDonor
               ? 'No raw-kilogram ranking · Recipients are never ranked or shown.'
@@ -316,6 +319,7 @@ export function GamificationScreen({ mode = 'donor', bonusPts = 0 }) {
 }
 
 export function AdminModerationScreen({ queues, onVerifyOrg, onTriggerRecall }) {
+  const { t } = useLanguage();
   const [recalled, setRecalled] = useState(false);
 
   return (
@@ -323,11 +327,11 @@ export function AdminModerationScreen({ queues, onVerifyOrg, onTriggerRecall }) 
       <div className="page-header">
         <div>
           <span className="badge badge-neutral" style={{ marginBottom: 6 }}>
-            Admin workspace
+            {t('adminWsBadge')}
           </span>
-          <h1 className="page-title">Moderation · Admin (restricted access)</h1>
+          <h1 className="page-title">{t('adminTitle')}</h1>
           <p className="page-subtitle">
-            Secondary to the three user journeys. Human decisions are logged with who and why.
+            {t('adminSub')}
           </p>
         </div>
       </div>

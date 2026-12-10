@@ -12,27 +12,27 @@ import {
   Lock,
 } from 'lucide-react';
 import { StatusBadge } from '../components/StatusBadge';
+import { useLanguage } from '../context/LanguageContext';
 import { calculateAllocationCap } from '../utils/safetyEngine';
 
 export function RecipientDashboardScreen({ donation, isHousehold, onOpenRequest, onOpenResult }) {
+  const { t } = useLanguage();
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       <div className="page-header">
         <div>
           <span className="badge badge-neutral" style={{ marginBottom: 6 }}>
-            {isHousehold ? 'Household workspace' : 'Recipient workspace'}
+            {isHousehold ? t('householdWsBadge') : t('recipientWsBadge')}
           </span>
           <h1 className="page-title">
-            {isHousehold ? 'Hello, Perera Family' : 'Hello, Hope Shelter'}
+            {isHousehold ? t('helloHousehold') : t('helloShelter')}
           </h1>
           <p className="page-subtitle">
-            {isHousehold
-              ? 'Lighter recipient profile · Family of 4 · Realistic limits & discreet notifications'
-              : 'Shalini · Welfare centre coordinator · 40 residents (aggregates only)'}
+            {isHousehold ? t('householdSub') : t('shelterSub')}
           </p>
         </div>
         <button type="button" className="btn btn-secondary btn-sm" onClick={onOpenResult}>
-          View latest allocation
+          {t('viewLatestAlloc')}
         </button>
       </div>
 
@@ -54,26 +54,24 @@ export function RecipientDashboardScreen({ donation, isHousehold, onOpenRequest,
             <Snowflake size={20} aria-hidden="true" />
           </span>
           <div>
-            <div style={{ fontWeight: 800 }}>Storage & receiving</div>
+            <div style={{ fontWeight: 800 }}>{t('storageReceiving')}</div>
             <div style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-              {isHousehold
-                ? 'Home fridge available (cap: 10 portions) · Collection 15:00–18:00'
-                : 'Fridge space free (60 cups) · Receiving 14:00–17:00'}
+              {isHousehold ? t('householdStorageDesc') : t('shelterStorageDesc')}
             </div>
           </div>
         </div>
-        <StatusBadge status="ACCEPT" label="Verified Storage" />
+        <StatusBadge status="ACCEPT" label={t('verifiedStorage')} />
       </div>
 
       {/* Recommended for you */}
       <div className="card-forest" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-          <span style={{ fontWeight: 700, fontSize: '0.9rem', color: '#C9F0B8' }}>Recommended for you</span>
+          <span style={{ fontWeight: 700, fontSize: '0.9rem', color: '#C9F0B8' }}>{t('recommendedForYou')}</span>
           <StatusBadge status="URGENT" />
         </div>
         <div>
           <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800 }}>
-            {donation.itemName} · {donation.quantity} available
+            {donation.itemName} · {donation.quantity} {t('availableUnit')}
           </h2>
           <p style={{ margin: '4px 0 0', fontSize: '0.9rem', color: 'rgba(255,255,255,0.85)' }}>
             {donation.dateType} in {donation.hoursRemaining} h · 6.4 km · request by 14:30
@@ -85,7 +83,7 @@ export function RecipientDashboardScreen({ donation, isHousehold, onOpenRequest,
           style={{ background: '#FFFFFF', color: 'var(--brand-forest)', alignSelf: 'flex-start' }}
           onClick={onOpenRequest}
         >
-          <span>View & request</span>
+          <span>{t('viewAndRequest')}</span>
           <ArrowRight size={17} aria-hidden="true" />
         </button>
       </div>
@@ -93,7 +91,7 @@ export function RecipientDashboardScreen({ donation, isHousehold, onOpenRequest,
       <div className="grid-2">
         {/* Other available food */}
         <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 800 }}>Other available food</h3>
+          <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 800 }}>{t('otherAvailableFood')}</h3>
           <div className="card-muted" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div>
               <strong>Bakery buns</strong>
@@ -112,7 +110,7 @@ export function RecipientDashboardScreen({ donation, isHousehold, onOpenRequest,
 
         {/* Request history */}
         <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 800 }}>Request history</h3>
+          <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 800 }}>{t('requestHistory')}</h3>
           <div className="card-muted" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span><strong>Yoghurt</strong> · 40 cups</span>
             <StatusBadge status="RECEIVED" />
@@ -126,13 +124,14 @@ export function RecipientDashboardScreen({ donation, isHousehold, onOpenRequest,
 
       <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: 6 }}>
         <Lock size={14} aria-hidden="true" />
-        <span>Only your organisation name is shown to donors and volunteers. No resident details are shared.</span>
+        <span>{t('privacyFooterNote')}</span>
       </div>
     </div>
   );
 }
 
 export function RecipientRequestFormScreen({ donation, isHousehold, onBack, onSubmitRequest }) {
+  const { t } = useLanguage();
   const { estimatedDemand, maxAllocatable } = calculateAllocationCap({
     peopleServed: isHousehold ? 4 : 40,
     portionsPerMeal: 1,
@@ -158,9 +157,9 @@ export function RecipientRequestFormScreen({ donation, isHousehold, onBack, onSu
         <div>
           <button type="button" className="btn btn-secondary btn-sm" onClick={onBack} style={{ marginBottom: 8 }}>
             <ChevronLeft size={16} aria-hidden="true" />
-            <span>Back to Dashboard</span>
+            <span>{t('backToDashboard')}</span>
           </button>
-          <h1 className="page-title">Request food</h1>
+          <h1 className="page-title">{t('requestFoodTitle')}</h1>
           <p className="page-subtitle">
             Donation #{donation.id} · {donation.itemName} · {donation.dateType} in {donation.hoursRemaining} h
           </p>
@@ -172,11 +171,11 @@ export function RecipientRequestFormScreen({ donation, isHousehold, onBack, onSu
         <div className="grid-3">
           <div className="card-muted" style={{ textAlign: 'center' }}>
             <div className="num" style={{ fontSize: '1.5rem', fontWeight: 800 }}>{donation.quantity}</div>
-            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>Available</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>{t('availableLabel')}</div>
           </div>
           <div className="card-muted" style={{ textAlign: 'center' }}>
             <div className="num" style={{ fontSize: '1.5rem', fontWeight: 800 }}>{estimatedDemand}</div>
-            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>Recommended</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>{t('recommendedLabel')}</div>
           </div>
           <div
             className="card-muted"
@@ -185,7 +184,7 @@ export function RecipientRequestFormScreen({ donation, isHousehold, onBack, onSu
             <div className="num" style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--status-accept-text)' }}>
               {maxAllocatable}
             </div>
-            <div style={{ fontSize: '0.8rem', color: 'var(--status-accept-text)', fontWeight: 700 }}>Max allowed</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--status-accept-text)', fontWeight: 700 }}>{t('maxAllowedLabel')}</div>
           </div>
         </div>
 
@@ -199,9 +198,9 @@ export function RecipientRequestFormScreen({ donation, isHousehold, onBack, onSu
         {/* Requested quantity stepper */}
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
           <div>
-            <div style={{ fontWeight: 800 }}>Requested quantity (you may ask for less)</div>
+            <div style={{ fontWeight: 800 }}>{t('requestedQtyTitle')}</div>
             <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
-              Capped at {maxAllocatable} {donation.unit}
+              {t('cappedAt', { max: maxAllocatable, unit: donation.unit })}
             </div>
           </div>
           <div className="qty-stepper">
@@ -225,7 +224,7 @@ export function RecipientRequestFormScreen({ donation, isHousehold, onBack, onSu
 
         <div className="grid-2">
           <div className="field-group">
-            <label className="field-label" htmlFor="collect-method">Collect / deliver</label>
+            <label className="field-label" htmlFor="collect-method">{t('collectDeliverLabel')}</label>
             <select
               id="collect-method"
               className="select"
@@ -238,7 +237,7 @@ export function RecipientRequestFormScreen({ donation, isHousehold, onBack, onSu
             </select>
           </div>
           <div className="field-group">
-            <label className="field-label" htmlFor="receive-time">Preferred window</label>
+            <label className="field-label" htmlFor="receive-time">{t('preferredWindowLabel')}</label>
             <input
               id="receive-time"
               className="input"
@@ -257,11 +256,11 @@ export function RecipientRequestFormScreen({ donation, isHousehold, onBack, onSu
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', minHeight: 32 }}>
                 <input type="checkbox" checked={coolTransport} onChange={(e) => setCoolTransport(e.target.checked)} />
-                <span>Cool transport available?</span>
+                <span>{t('coolTransportQ')}</span>
               </label>
               <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', minHeight: 32 }}>
                 <input type="checkbox" checked={fridgeFree} onChange={(e) => setFridgeFree(e.target.checked)} />
-                <span>Fridge space free?</span>
+                <span>{t('fridgeFreeQ')}</span>
               </label>
             </div>
           </div>
@@ -270,11 +269,11 @@ export function RecipientRequestFormScreen({ donation, isHousehold, onBack, onSu
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', minHeight: 32 }}>
             <input type="checkbox" checked={dietaryOk} onChange={(e) => setDietaryOk(e.target.checked)} />
-            <span>Suitable for our dietary needs</span>
+            <span>{t('dietaryOkQ')}</span>
           </label>
           <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', minHeight: 32 }}>
             <input type="checkbox" checked={beforeDeadline} onChange={(e) => setBeforeDeadline(e.target.checked)} />
-            <span>We can use it before the {donation.dateType} deadline</span>
+            <span>{t('beforeDeadlineQ', { dateType: donation.dateType })}</span>
           </label>
         </div>
 
@@ -284,7 +283,7 @@ export function RecipientRequestFormScreen({ donation, isHousehold, onBack, onSu
           disabled={!canSubmit}
           onClick={() => onSubmitRequest(requestedQty)}
         >
-          {canSubmit ? 'Submit request' : 'Confirm safety & dietary checks to submit'}
+          {canSubmit ? t('submitRequest') : t('confirmChecksToSubmit')}
         </button>
       </div>
     </div>
@@ -292,6 +291,7 @@ export function RecipientRequestFormScreen({ donation, isHousehold, onBack, onSu
 }
 
 export function AllocationResultScreen({ donation, requestedQty, onConfirmWindow, onChooseDelivery }) {
+  const { t } = useLanguage();
   const approvedQty = Math.min(requestedQty, 40);
   const [questionOpen, setQuestionOpen] = useState(false);
   const [questionSent, setQuestionSent] = useState(false);
@@ -308,9 +308,9 @@ export function AllocationResultScreen({ donation, requestedQty, onConfirmWindow
       <div className="page-header">
         <div>
           <span className="badge badge-neutral" style={{ marginBottom: 6 }}>
-            Allocation result
+            {t('allocResultTitle')}
           </span>
-          <h1 className="page-title">Allocation result</h1>
+          <h1 className="page-title">{t('allocResultTitle')}</h1>
           <p className="page-subtitle">Donation #{donation.id} · {donation.itemName}</p>
         </div>
         <StatusBadge status="ALLOCATED" />
@@ -319,11 +319,11 @@ export function AllocationResultScreen({ donation, requestedQty, onConfirmWindow
       <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
         <div className="grid-2">
           <div className="card-muted">
-            <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>Requested</div>
+            <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>{t('requestedLabel')}</div>
             <div className="num" style={{ fontSize: '1.5rem', fontWeight: 800 }}>{requestedQty} {donation.unit}</div>
           </div>
           <div className="card-muted" style={{ background: 'var(--status-accept-bg)', borderColor: 'var(--status-accept-border)' }}>
-            <div style={{ fontSize: '0.82rem', color: 'var(--status-accept-text)', fontWeight: 700 }}>Approved</div>
+            <div style={{ fontSize: '0.82rem', color: 'var(--status-accept-text)', fontWeight: 700 }}>{t('approvedLabel')}</div>
             <div className="num" style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--status-accept-text)' }}>
               {approvedQty} {donation.unit}
             </div>
@@ -333,24 +333,24 @@ export function AllocationResultScreen({ donation, requestedQty, onConfirmWindow
         {approvedQty < requestedQty && (
           <div className="card-muted" style={{ background: 'var(--status-restrict-bg)', borderColor: 'var(--status-restrict-border)' }}>
             <div style={{ fontWeight: 800, color: 'var(--status-restrict-text)', marginBottom: 4 }}>
-              You received less than you asked
+              {t('receivedLessTitle')}
             </div>
             <div style={{ fontSize: '0.88rem' }}>
-              Several shelters needed dairy. Need, capacity and fairness were weighed; the rest went to others.
+              {t('receivedLessBody')}
             </div>
           </div>
         )}
 
         <div className="card-muted">
-          <div style={{ fontWeight: 800, marginBottom: 4 }}>Why this amount</div>
+          <div style={{ fontWeight: 800, marginBottom: 4 }}>{t('whyThisAmount')}</div>
           <div style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-            Based on your storage (60 cap), people served (40), and the other requests in the 1-hour window.
+            {t('whyAmountBody')}
           </div>
         </div>
 
         <div className="card-muted" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
           <div>
-            <div style={{ fontWeight: 800 }}>Pickup / delivery window</div>
+            <div style={{ fontWeight: 800 }}>{t('pickupDeliveryWindow')}</div>
             <div style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>Volunteer delivery · 15:30–16:30</div>
           </div>
           <Clock size={20} color="var(--brand-forest)" aria-hidden="true" />
@@ -378,7 +378,7 @@ export function AllocationResultScreen({ donation, requestedQty, onConfirmWindow
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
           <button type="button" className="btn btn-primary" style={{ flex: '1 1 220px' }} onClick={onConfirmWindow}>
-            Confirm receiving window
+            {t('confirmPickupWindow')}
           </button>
           <button
             type="button"
@@ -410,6 +410,7 @@ export function AllocationResultScreen({ donation, requestedQty, onConfirmWindow
 }
 
 export function DeliveryMethodScreen({ donation, onBack, onConfirmMethod }) {
+  const { t } = useLanguage();
   const [method, setMethod] = useState('volunteer');
 
   const options = [
@@ -462,8 +463,8 @@ export function DeliveryMethodScreen({ donation, onBack, onConfirmMethod }) {
             <ChevronLeft size={16} aria-hidden="true" />
             <span>Back to Allocation Result</span>
           </button>
-          <h1 className="page-title">Delivery method</h1>
-          <p className="page-subtitle">Donation #{donation.id} · Three delivery options, one verified handover</p>
+          <h1 className="page-title">{t('deliveryMethodTitle')}</h1>
+          <p className="page-subtitle">#{donation.id} · {t('deliveryMethodSub')}</p>
         </div>
       </div>
 
@@ -500,7 +501,7 @@ export function DeliveryMethodScreen({ donation, onBack, onConfirmMethod }) {
         </div>
 
         <button type="button" className="btn btn-primary btn-full" onClick={() => onConfirmMethod(method)}>
-          <span>Confirm delivery method</span>
+          <span>{t('confirmMethod')}</span>
           <ArrowRight size={18} aria-hidden="true" />
         </button>
       </div>

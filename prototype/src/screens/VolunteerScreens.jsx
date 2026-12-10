@@ -10,9 +10,18 @@ import {
   WifiOff,
 } from 'lucide-react';
 import { StatusBadge } from '../components/StatusBadge';
+import { useLanguage } from '../context/LanguageContext';
 
 export function VolunteerDashboardScreen({ missions, onSelectMission, verifiedCount }) {
+  const { t } = useLanguage();
   const [filter, setFilter] = useState('All');
+
+  const filterLabels = {
+    All: t('filterAll'),
+    Nearby: t('filterNearby'),
+    Urgent: t('filterUrgent'),
+    'Matches my kit': t('filterMatchesKit'),
+  };
 
   const filtered = missions.filter((m) => {
     if (filter === 'Nearby') return m.distanceKm <= 6.5;
@@ -26,10 +35,10 @@ export function VolunteerDashboardScreen({ missions, onSelectMission, verifiedCo
       <div className="page-header">
         <div>
           <span className="badge badge-neutral" style={{ marginBottom: 6 }}>
-            Volunteer workspace
+            {t('volunteerWsBadge')}
           </span>
-          <h1 className="page-title">Hi Kasun · {filtered.length} missions near you</h1>
-          <p className="page-subtitle">Community driver · Capability-matched missions in Colombo MC</p>
+          <h1 className="page-title">{t('hiKasun', { count: filtered.length })}</h1>
+          <p className="page-subtitle">{t('volunteerSub')}</p>
         </div>
       </div>
 
@@ -43,7 +52,7 @@ export function VolunteerDashboardScreen({ missions, onSelectMission, verifiedCo
             className={`btn btn-sm ${filter === f ? 'btn-primary' : 'btn-secondary'}`}
             aria-pressed={filter === f}
           >
-            {f}
+            {filterLabels[f]}
           </button>
         ))}
       </div>
@@ -73,7 +82,7 @@ export function VolunteerDashboardScreen({ missions, onSelectMission, verifiedCo
                 {m.distanceKm} km · ETA {m.etaMin} min
               </div>
               <div style={{ fontSize: '0.84rem', color: 'var(--status-accept-text)', fontWeight: 600, marginTop: 4 }}>
-                {m.kitNeeded} {m.kitMatched ? '✓ you have it' : ''}
+                {m.kitNeeded} {m.kitMatched ? t('youHaveIt') : ''}
               </div>
             </div>
 
@@ -90,7 +99,7 @@ export function VolunteerDashboardScreen({ missions, onSelectMission, verifiedCo
               }}
             >
               <span>+{m.rewardPts} pts</span>
-              <span>{m.status === 'AVAILABLE' ? 'Inspect →' : m.status}</span>
+              <span>{m.status === 'AVAILABLE' ? t('inspectArrow') : m.status}</span>
             </div>
           </button>
         ))}
@@ -99,21 +108,21 @@ export function VolunteerDashboardScreen({ missions, onSelectMission, verifiedCo
       {/* Your kit & weekly goal */}
       <div className="grid-2">
         <div className="card">
-          <div style={{ fontWeight: 800, marginBottom: 4 }}>Your kit</div>
+          <div style={{ fontWeight: 800, marginBottom: 4 }}>{t('yourKit')}</div>
           <div style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-            Cool bag ✓ · Clean crate ✓ · Vehicle: motorbike
+            {t('yourKitDesc')}
           </div>
         </div>
         <div className="card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
           <div>
-            <div style={{ fontWeight: 800 }}>This week</div>
-            <div style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>Goal: 2 verified missions</div>
+            <div style={{ fontWeight: 800 }}>{t('thisWeek')}</div>
+            <div style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>{t('weeklyGoal')}</div>
           </div>
           <div style={{ textAlign: 'right' }}>
             <div className="num" style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--brand-forest)' }}>
-              {verifiedCount} verified
+              {t('verifiedCountLabel', { count: verifiedCount })}
             </div>
-            <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Mission history</div>
+            <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{t('missionHistory')}</div>
           </div>
         </div>
       </div>
@@ -122,6 +131,7 @@ export function VolunteerDashboardScreen({ missions, onSelectMission, verifiedCo
 }
 
 export function MissionDetailsScreen({ mission, onBack, onAccept, onDecline, onProceedPickup }) {
+  const { t } = useLanguage();
   const isAccepted = mission.status !== 'AVAILABLE';
 
   return (
@@ -130,10 +140,10 @@ export function MissionDetailsScreen({ mission, onBack, onAccept, onDecline, onP
         <div>
           <button type="button" className="btn btn-secondary btn-sm" onClick={onBack} style={{ marginBottom: 8 }}>
             <ChevronLeft size={16} aria-hidden="true" />
-            <span>Back to Missions</span>
+            <span>{t('backToMissions')}</span>
           </button>
-          <h1 className="page-title">Mission #{mission.id}</h1>
-          <p className="page-subtitle">{mission.title} · Accept or decline without penalty</p>
+          <h1 className="page-title">{t('missionTitle', { id: mission.id })}</h1>
+          <p className="page-subtitle">{t('missionSub', { title: mission.title })}</p>
         </div>
         <StatusBadge status={isAccepted ? 'DELIVERY ASSIGNED' : 'URGENT'} label={isAccepted ? mission.status : mission.urgency} />
       </div>
@@ -207,15 +217,15 @@ export function MissionDetailsScreen({ mission, onBack, onAccept, onDecline, onP
         {!isAccepted ? (
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
             <button type="button" className="btn btn-primary" style={{ flex: '1 1 200px' }} onClick={onAccept}>
-              Accept mission
+              {t('acceptMission')}
             </button>
             <button type="button" className="btn btn-secondary" style={{ flex: '1 1 140px' }} onClick={onDecline}>
-              Decline (no penalty)
+              {t('declineMission')}
             </button>
           </div>
         ) : (
           <button type="button" className="btn btn-primary btn-full" onClick={onProceedPickup}>
-            <span>Proceed to pickup verification</span>
+            <span>{t('proceedPickup')}</span>
             <ArrowRight size={18} aria-hidden="true" />
           </button>
         )}
@@ -225,6 +235,7 @@ export function MissionDetailsScreen({ mission, onBack, onAccept, onDecline, onP
 }
 
 export function PickupVerificationScreen({ mission, onBack, onConfirmPickup }) {
+  const { t } = useLanguage();
   const [qtyPickedUp, setQtyPickedUp] = useState(60);
   const [packagingOk, setPackagingOk] = useState(true);
   const [chilledOk, setChilledOk] = useState(true);
@@ -240,8 +251,8 @@ export function PickupVerificationScreen({ mission, onBack, onConfirmPickup }) {
             <ChevronLeft size={16} aria-hidden="true" />
             <span>Back to Mission Details</span>
           </button>
-          <h1 className="page-title">Pickup verification</h1>
-          <p className="page-subtitle">Donor → Volunteer · Mission #{mission.id}</p>
+          <h1 className="page-title">{t('pickupVerifyTitle')}</h1>
+          <p className="page-subtitle">{t('pickupVerifySub')} · #{mission.id}</p>
         </div>
       </div>
 
@@ -318,7 +329,7 @@ export function PickupVerificationScreen({ mission, onBack, onConfirmPickup }) {
           disabled={!canConfirm}
           onClick={() => onConfirmPickup(qtyPickedUp)}
         >
-          Confirm pickup
+          {t('confirmPickupBtn')}
         </button>
       </div>
     </div>
@@ -326,6 +337,7 @@ export function PickupVerificationScreen({ mission, onBack, onConfirmPickup }) {
 }
 
 export function DeliveryVerificationScreen({ mission, pickedUpQty, onBack, onConfirmDelivery }) {
+  const { t } = useLanguage();
   const [receivedQty, setReceivedQty] = useState(pickedUpQty || 60);
   const [isPartial, setIsPartial] = useState(false);
   const [partialReason, setPartialReason] = useState('Short quantity');
@@ -339,8 +351,8 @@ export function DeliveryVerificationScreen({ mission, pickedUpQty, onBack, onCon
             <ChevronLeft size={16} aria-hidden="true" />
             <span>Back to Pickup</span>
           </button>
-          <h1 className="page-title">Delivery verification</h1>
-          <p className="page-subtitle">Volunteer → Recipient · Mission #{mission.id}</p>
+          <h1 className="page-title">{t('deliveryVerifyTitle')}</h1>
+          <p className="page-subtitle">{t('deliveryVerifySub')} · #{mission.id}</p>
         </div>
       </div>
 
@@ -430,7 +442,7 @@ export function DeliveryVerificationScreen({ mission, pickedUpQty, onBack, onCon
           className="btn btn-primary btn-full"
           onClick={() => onConfirmDelivery(receivedQty, isPartial ? partialReason : null)}
         >
-          Confirm delivery
+          {t('confirmDeliveryBtn')}
         </button>
       </div>
     </div>

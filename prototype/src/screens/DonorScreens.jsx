@@ -13,23 +13,25 @@ import {
   Info,
 } from 'lucide-react';
 import { StatusBadge } from '../components/StatusBadge';
+import { useLanguage } from '../context/LanguageContext';
 import { evaluateDonationSafety, recommendAllocationMode } from '../utils/safetyEngine';
 import { DYNAMIC_RADIUS_DESTINATIONS } from '../data/mockData';
 
 export function DonorDashboardScreen({ donation, allocationOpen, onNavigate, onCreateNew }) {
+  const { t } = useLanguage();
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
       <div className="page-header">
         <div>
           <span className="badge badge-neutral" style={{ marginBottom: 6 }}>
-            Donor workspace
+            {t('donorWsBadge')}
           </span>
-          <h1 className="page-title">Good morning, Fresh Mart</h1>
-          <p className="page-subtitle">Nadeesha · Supermarket operations manager · Colombo MC</p>
+          <h1 className="page-title">{t('donorGreeting')}</h1>
+          <p className="page-subtitle">{t('donorSub')}</p>
         </div>
         <button type="button" className="btn btn-primary mobile-primary-action" onClick={onCreateNew}>
           <Plus size={18} aria-hidden="true" />
-          <span>Create donation</span>
+          <span>{t('createDonation')}</span>
         </button>
       </div>
 
@@ -53,7 +55,7 @@ export function DonorDashboardScreen({ donation, allocationOpen, onNavigate, onC
             style={{ width: 10, height: 10, borderRadius: '50%', background: '#D97706', flexShrink: 0 }}
           />
           <span style={{ fontWeight: 600, fontSize: '0.92rem' }}>
-            Hope Shelter requested 60 cups from Donation #{donation.id}
+            {t('donorNotifText', { id: donation.id })}
           </span>
         </div>
         <button
@@ -61,7 +63,7 @@ export function DonorDashboardScreen({ donation, allocationOpen, onNavigate, onC
           className="btn btn-secondary btn-sm"
           onClick={() => onNavigate('wf05')}
         >
-          View matching & requests
+          {t('viewMatchingReq')}
         </button>
       </div>
 
@@ -69,7 +71,7 @@ export function DonorDashboardScreen({ donation, allocationOpen, onNavigate, onC
         {/* Active donations */}
         <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <h2 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800 }}>Active donations</h2>
+            <h2 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800 }}>{t('activeDonations')}</h2>
             <StatusBadge status="ALLOCATION OPEN" />
           </div>
           <div className="card-muted">
@@ -77,18 +79,18 @@ export function DonorDashboardScreen({ donation, allocationOpen, onNavigate, onC
               #{donation.id} · {donation.itemName} · {donation.quantity} {donation.unit}
             </div>
             <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: 4 }}>
-              {donation.dateType} · {donation.dateLabel} · {allocationOpen ? 'Request window open (closes 14:30)' : 'Ready for safety & allocation'}
+              {donation.dateType} · {donation.dateLabel} · {allocationOpen ? t('reqWindowOpen') : t('readyForSafety')}
             </div>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             <button type="button" className="btn btn-secondary btn-sm" onClick={() => onNavigate('wf04')}>
-              Safety review
+              {t('jmSafetyReview')}
             </button>
             <button type="button" className="btn btn-secondary btn-sm" onClick={() => onNavigate('wf05')}>
-              Smart matching
+              {t('jmSmartMatching')}
             </button>
             <button type="button" className="btn btn-secondary btn-sm" onClick={() => onNavigate('wf06')}>
-              Allocation settings
+              {t('jmAllocSettings')}
             </button>
           </div>
         </div>
@@ -96,17 +98,17 @@ export function DonorDashboardScreen({ donation, allocationOpen, onNavigate, onC
         {/* Pending pickups */}
         <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <h2 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800 }}>Pending pickups</h2>
+            <h2 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800 }}>{t('pendingPickups')}</h2>
             <StatusBadge status="DELIVERY ASSIGNED" />
           </div>
           <div className="card-muted">
             <div style={{ fontWeight: 700, fontSize: '1rem' }}>Mission #0231 · 16:00</div>
             <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: 4 }}>
-              Volunteer: Kasun (Cool bag ✓) · Pickup PIN ready: <strong className="num">4 7 2 1 5</strong>
+              Volunteer: Kasun (Cool bag ✓) · Pickup PIN: <strong className="num">4 7 2 1 5</strong>
             </div>
           </div>
           <button type="button" className="btn btn-secondary btn-sm" onClick={() => onNavigate('wf13')}>
-            Open pickup handover
+            {t('openPickupHandover')}
           </button>
         </div>
       </div>
@@ -114,22 +116,22 @@ export function DonorDashboardScreen({ donation, allocationOpen, onNavigate, onC
       {/* Completed & Verified Impact Summary */}
       <div className="grid-2">
         <div className="card">
-          <h2 style={{ margin: '0 0 8px', fontSize: '1.05rem', fontWeight: 800 }}>Completed</h2>
+          <h2 style={{ margin: '0 0 8px', fontSize: '1.05rem', fontWeight: 800 }}>{t('completedTitle')}</h2>
           <p style={{ margin: 0, fontSize: '0.95rem', color: 'var(--text-secondary)' }}>
-            <strong>12 donations</strong> · <strong>7 fully verified</strong> with recipient PIN confirmation
+            {t('completedSummary')}
           </p>
         </div>
 
         <div className="card">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-            <h2 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800 }}>Verified impact</h2>
+            <h2 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800 }}>{t('verifiedImpactTitle')}</h2>
             <button type="button" className="btn btn-secondary btn-sm" onClick={() => onNavigate('wf15')}>
-              Full impact
+              {t('fullImpact')}
             </button>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
             <div className="card-muted">
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>Listed</div>
+              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>{t('listed')}</div>
               <div className="num" style={{ fontSize: '1.4rem', fontWeight: 800 }}>1,480</div>
             </div>
             <div
@@ -137,7 +139,7 @@ export function DonorDashboardScreen({ donation, allocationOpen, onNavigate, onC
               style={{ background: 'var(--status-accept-bg)', borderColor: 'var(--status-accept-border)' }}
             >
               <div style={{ fontSize: '0.8rem', color: 'var(--status-accept-text)', fontWeight: 700 }}>
-                Verified delivered
+                {t('verifiedDelivered')}
               </div>
               <div className="num" style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--status-accept-text)' }}>
                 1,120
@@ -151,6 +153,7 @@ export function DonorDashboardScreen({ donation, allocationOpen, onNavigate, onC
 }
 
 export function CreateDonationScreen({ donation, onUpdateDonation, onBack, onContinue }) {
+  const { t } = useLanguage();
   const [scanned, setScanned] = useState(donation.aiPrefilled);
 
   const handleScan = () => {
@@ -178,12 +181,12 @@ export function CreateDonationScreen({ donation, onUpdateDonation, onBack, onCon
         <div>
           <button type="button" className="btn btn-secondary btn-sm" onClick={onBack} style={{ marginBottom: 8 }}>
             <ChevronLeft size={16} aria-hidden="true" />
-            <span>Back to Donor Dashboard</span>
+            <span>{t('backToDonorDash')}</span>
           </button>
-          <h1 className="page-title">Create donation</h1>
-          <p className="page-subtitle">Step 1 of 3 · List surplus food in one short flow</p>
+          <h1 className="page-title">{t('createDonationTitle')}</h1>
+          <p className="page-subtitle">{t('createDonationSub')}</p>
         </div>
-        <span className="badge badge-neutral">Target: under 2 min</span>
+        <span className="badge badge-neutral">{t('targetUnder2Min')}</span>
       </div>
 
       <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -203,29 +206,29 @@ export function CreateDonationScreen({ donation, onUpdateDonation, onBack, onCon
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <Sparkles size={20} color="#115133" aria-hidden="true" />
             <div>
-              <div style={{ fontWeight: 800, fontSize: '0.95rem' }}>Scan the label (AI-assisted prefill)</div>
+              <div style={{ fontWeight: 800, fontSize: '0.95rem' }}>{t('scanLabelTitle')}</div>
               <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-                AI prefills fields. You confirm every field — AI never certifies food safety.
+                {t('scanLabelSub')}
               </div>
             </div>
           </div>
           <button type="button" className="btn btn-primary btn-sm" onClick={handleScan}>
             <Camera size={16} aria-hidden="true" />
-            <span>{scanned ? 'Re-scan label' : 'Scan'}</span>
+            <span>{scanned ? t('rescanLabel') : t('scanBtn')}</span>
           </button>
         </div>
 
         {scanned && (
           <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#115133', display: 'flex', alignItems: 'center', gap: 6 }}>
             <CheckCircle2 size={15} aria-hidden="true" />
-            <span>AI read · confidence {donation.aiConfidence}% · please confirm each highlighted field</span>
+            <span>{t('aiReadNotice', { pct: donation.aiConfidence })}</span>
           </div>
         )}
 
         <div className="grid-2">
           <div className="field-group">
             <label className="field-label" htmlFor="item-name">
-              <span>Item name</span>
+              <span>{t('itemNameLabel')}</span>
               {scanned && <span className="ai-confidence-tag">AI 92%</span>}
             </label>
             <input
@@ -238,7 +241,7 @@ export function CreateDonationScreen({ donation, onUpdateDonation, onBack, onCon
 
           <div className="field-group">
             <label className="field-label" htmlFor="category">
-              <span>Category</span>
+              <span>{t('categoryLabel')}</span>
             </label>
             <select
               id="category"
@@ -255,7 +258,7 @@ export function CreateDonationScreen({ donation, onUpdateDonation, onBack, onCon
 
           <div className="field-group">
             <label className="field-label" htmlFor="qty">
-              <span>Quantity ({donation.unit})</span>
+              <span>{t('quantityLabel', { unit: donation.unit })}</span>
               {scanned && <span className="ai-confidence-tag">AI 92%</span>}
             </label>
             <input
@@ -270,12 +273,12 @@ export function CreateDonationScreen({ donation, onUpdateDonation, onBack, onCon
 
           <div className="field-group">
             <label className="field-label" htmlFor="batch">
-              <span>Batch / lot number</span>
+              <span>{t('batchLabel')}</span>
             </label>
             <input
               id="batch"
               className="input"
-              placeholder="e.g. B-2049 (leave blank to test REVIEW)"
+              placeholder={t('batchPlaceholder')}
               value={donation.batchNumber}
               onChange={(e) => onUpdateDonation({ ...donation, batchNumber: e.target.value })}
             />
@@ -283,7 +286,7 @@ export function CreateDonationScreen({ donation, onUpdateDonation, onBack, onCon
 
           <div className="field-group">
             <label className="field-label" htmlFor="date-type">
-              <span>Date type (explicit, never implied)</span>
+              <span>{t('dateTypeLabel')}</span>
               {scanned && <span className="ai-confidence-tag">USE-BY ≠ BEST-BEFORE</span>}
             </label>
             <select
@@ -299,7 +302,7 @@ export function CreateDonationScreen({ donation, onUpdateDonation, onBack, onCon
 
           <div className="field-group">
             <label className="field-label" htmlFor="hours-left">
-              <span>Usable time remaining (hours)</span>
+              <span>{t('usableHoursLabel')}</span>
             </label>
             <input
               id="hours-left"
@@ -314,7 +317,7 @@ export function CreateDonationScreen({ donation, onUpdateDonation, onBack, onCon
 
           <div className="field-group">
             <label className="field-label" htmlFor="storage">
-              <span>Storage requirement</span>
+              <span>{t('storageReqLabel')}</span>
             </label>
             <select
               id="storage"
@@ -330,7 +333,7 @@ export function CreateDonationScreen({ donation, onUpdateDonation, onBack, onCon
 
           <div className="field-group">
             <label className="field-label" htmlFor="condition">
-              <span>Condition</span>
+              <span>{t('conditionLabel')}</span>
             </label>
             <select
               id="condition"
@@ -345,7 +348,7 @@ export function CreateDonationScreen({ donation, onUpdateDonation, onBack, onCon
 
           <div className="field-group">
             <label className="field-label" htmlFor="pickup-window">
-              <span>Pickup window</span>
+              <span>{t('pickupWindowLabel')}</span>
             </label>
             <input
               id="pickup-window"
@@ -357,7 +360,7 @@ export function CreateDonationScreen({ donation, onUpdateDonation, onBack, onCon
 
           <div className="field-group">
             <label className="field-label" htmlFor="pickup-address">
-              <span>Pickup address</span>
+              <span>{t('pickupAddressLabel')}</span>
             </label>
             <input
               id="pickup-address"
@@ -369,7 +372,7 @@ export function CreateDonationScreen({ donation, onUpdateDonation, onBack, onCon
         </div>
 
         <button type="button" className="btn btn-primary btn-full" onClick={onContinue}>
-          <span>Continue to safety review</span>
+          <span>{t('continueSafetyReview')}</span>
           <ArrowRight size={18} aria-hidden="true" />
         </button>
       </div>
@@ -378,6 +381,7 @@ export function CreateDonationScreen({ donation, onUpdateDonation, onBack, onCon
 }
 
 export function FoodSafetyReviewScreen({ donation, onUpdateDonation, onEdit, onContinue }) {
+  const { t } = useLanguage();
   const safety = evaluateDonationSafety(donation);
 
   return (
@@ -386,10 +390,10 @@ export function FoodSafetyReviewScreen({ donation, onUpdateDonation, onEdit, onC
         <div>
           <button type="button" className="btn btn-secondary btn-sm" onClick={onEdit} style={{ marginBottom: 8 }}>
             <ChevronLeft size={16} aria-hidden="true" />
-            <span>Edit details</span>
+            <span>{t('editDetails')}</span>
           </button>
-          <h1 className="page-title">Food safety review</h1>
-          <p className="page-subtitle">Donation #{donation.id} · Rules decide, AI never overrides</p>
+          <h1 className="page-title">{t('safetyReviewTitle')}</h1>
+          <p className="page-subtitle">#{donation.id} · {t('safetyReviewSub')}</p>
         </div>
         <StatusBadge status={safety.outcome} />
       </div>
@@ -510,7 +514,7 @@ export function FoodSafetyReviewScreen({ donation, onUpdateDonation, onEdit, onC
             {safety.outcome !== 'REJECT' && <ArrowRight size={18} aria-hidden="true" />}
           </button>
           <button type="button" className="btn btn-secondary" style={{ flex: '1 1 160px' }} onClick={onEdit}>
-            Edit details
+            {t('editDetails')}
           </button>
         </div>
       </div>
@@ -519,6 +523,7 @@ export function FoodSafetyReviewScreen({ donation, onUpdateDonation, onEdit, onC
 }
 
 export function SmartMatchingScreen({ donation, onBack, onContinue }) {
+  const { t } = useLanguage();
   const [selectedId, setSelectedId] = useState('dest-a');
   const selectedDest = DYNAMIC_RADIUS_DESTINATIONS.find((d) => d.id === selectedId);
 
@@ -528,11 +533,11 @@ export function SmartMatchingScreen({ donation, onBack, onContinue }) {
         <div>
           <button type="button" className="btn btn-secondary btn-sm" onClick={onBack} style={{ marginBottom: 8 }}>
             <ChevronLeft size={16} aria-hidden="true" />
-            <span>Back to Safety Review</span>
+            <span>{t('backToSafetyReview')}</span>
           </button>
-          <h1 className="page-title">Smart matching & dynamic radius</h1>
+          <h1 className="page-title">{t('smartMatchingTitle')}</h1>
           <p className="page-subtitle">
-            Donation #{donation.id} · Feasibility is calculated per donation, not drawn as a fixed radius
+            #{donation.id} · {t('smartMatchingSub')}
           </p>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
@@ -662,7 +667,7 @@ export function SmartMatchingScreen({ donation, onBack, onContinue }) {
           ))}
 
           <button type="button" className="btn btn-primary btn-full" style={{ marginTop: 8 }} onClick={onContinue}>
-            <span>Continue to allocation</span>
+            <span>{t('continueAllocationSettings')}</span>
             <ArrowRight size={18} aria-hidden="true" />
           </button>
         </div>
@@ -672,6 +677,7 @@ export function SmartMatchingScreen({ donation, onBack, onContinue }) {
 }
 
 export function AllocationModeScreen({ donation, onBack, onOpenWindow }) {
+  const { t } = useLanguage();
   const rec = recommendAllocationMode(donation.category, donation.hoursRemaining);
   const [selectedMode, setSelectedMode] = useState(rec.recommended);
   const [windowHours, setWindowHours] = useState(1);
@@ -700,10 +706,10 @@ export function AllocationModeScreen({ donation, onBack, onOpenWindow }) {
         <div>
           <button type="button" className="btn btn-secondary btn-sm" onClick={onBack} style={{ marginBottom: 8 }}>
             <ChevronLeft size={16} aria-hidden="true" />
-            <span>Back to Smart Matching</span>
+            <span>{t('backToSmartMatching')}</span>
           </button>
-          <h1 className="page-title">Allocation mode</h1>
-          <p className="page-subtitle">Donation #{donation.id} · Explainable, auditable allocation</p>
+          <h1 className="page-title">{t('allocModeTitle')}</h1>
+          <p className="page-subtitle">#{donation.id} · {t('allocModeSub')}</p>
         </div>
       </div>
 
@@ -781,7 +787,7 @@ export function AllocationModeScreen({ donation, onBack, onOpenWindow }) {
           className="btn btn-primary btn-full"
           onClick={() => onOpenWindow(selectedMode, windowHours)}
         >
-          Open request window
+          {t('openRequestWindow')}
         </button>
       </div>
     </div>

@@ -12,17 +12,17 @@ import {
   ChevronLeft,
 } from 'lucide-react';
 import { StatusBadge } from '../components/StatusBadge';
-import { TRANSLATIONS } from '../data/mockData';
+import { useLanguage } from '../context/LanguageContext';
 
-export function RoleSelectionScreen({ lang, onChangeLang, onSelectRole, onOpenOrgVerify }) {
-  const t = TRANSLATIONS[lang] || TRANSLATIONS.EN;
+export function RoleSelectionScreen({ onSelectRole, onOpenOrgVerify }) {
+  const { t } = useLanguage();
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
 
   const roleCards = [
     {
       id: 'donor',
-      title: t.donorRole,
-      desc: t.donorDesc,
+      title: t('donorRole'),
+      desc: t('donorDesc'),
       persona: 'Nadeesha · Fresh Mart (Supermarket)',
       Icon: Store,
       color: '#113B2B',
@@ -30,8 +30,8 @@ export function RoleSelectionScreen({ lang, onChangeLang, onSelectRole, onOpenOr
     },
     {
       id: 'volunteer',
-      title: t.volunteerRole,
-      desc: t.volunteerDesc,
+      title: t('volunteerRole'),
+      desc: t('volunteerDesc'),
       persona: 'Kasun · Community Driver (Motorbike)',
       Icon: Bike,
       color: '#B45309',
@@ -39,8 +39,8 @@ export function RoleSelectionScreen({ lang, onChangeLang, onSelectRole, onOpenOr
     },
     {
       id: 'recipient',
-      title: t.orgRole,
-      desc: t.orgDesc,
+      title: t('orgRole'),
+      desc: t('orgDesc'),
       persona: 'Shalini · Hope Shelter (40 residents)',
       Icon: HeartHandshake,
       color: '#115133',
@@ -48,8 +48,8 @@ export function RoleSelectionScreen({ lang, onChangeLang, onSelectRole, onOpenOr
     },
     {
       id: 'household',
-      title: t.householdRole,
-      desc: t.householdDesc,
+      title: t('householdRole'),
+      desc: t('householdDesc'),
       persona: 'Lighter profile · Family of 4 (capped)',
       Icon: Home,
       color: '#1E4287',
@@ -61,23 +61,23 @@ export function RoleSelectionScreen({ lang, onChangeLang, onSelectRole, onOpenOr
     <div className="role-selection">
       <section className="role-selection-hero">
         <div>
-          <span className="badge badge-neutral">Community food redistribution</span>
-          <h1 className="page-title">{t.welcomeTitle}</h1>
-          <p className="page-subtitle">{t.welcomeSub}</p>
+          <span className="badge badge-neutral">{t('heroBadge')}</span>
+          <h1 className="page-title">{t('welcomeTitle')}</h1>
+          <p className="page-subtitle">{t('welcomeSub')}</p>
         </div>
-        <div className="role-selection-stat" aria-label="Network status">
+        <div className="role-selection-stat" aria-label={t('networkActive')}>
           <span className="status-dot" />
-          <span><strong>Network active</strong><small>Colombo Metropolitan Area</small></span>
+          <span><strong>{t('networkActive')}</strong><small>{t('networkArea')}</small></span>
         </div>
       </section>
 
       <section className="role-selection-section" aria-labelledby="workspace-heading">
         <div className="section-heading">
           <div>
-            <span>Get started</span>
-            <h2 id="workspace-heading">Choose your workspace</h2>
+            <span>{t('getStarted')}</span>
+            <h2 id="workspace-heading">{t('chooseYourWorkspace')}</h2>
           </div>
-          <p>Each workspace is tailored to your role in the food-sharing journey.</p>
+          <p>{t('workspaceTailored')}</p>
         </div>
 
         <div className="role-card-grid">
@@ -107,7 +107,7 @@ export function RoleSelectionScreen({ lang, onChangeLang, onSelectRole, onOpenOr
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, flex: '1 1 280px' }}>
             <Lock size={18} color="var(--brand-forest)" aria-hidden="true" />
             <span style={{ fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
-              {t.privacyNote}{' '}
+              {t('privacyNote')}{' '}
               <button
                 type="button"
                 onClick={() => setShowPrivacyModal(!showPrivacyModal)}
@@ -120,12 +120,12 @@ export function RoleSelectionScreen({ lang, onChangeLang, onSelectRole, onOpenOr
                   textDecoration: 'underline',
                 }}
               >
-                Privacy information
+                {t('privacyInfo')}
               </button>
             </span>
           </div>
           <button type="button" className="btn btn-secondary btn-sm" onClick={onOpenOrgVerify}>
-            Organisation verification
+            {t('orgVerificationBtn')}
           </button>
         </div>
 
@@ -133,14 +133,14 @@ export function RoleSelectionScreen({ lang, onChangeLang, onSelectRole, onOpenOr
           <div
             className="card"
             role="region"
-            aria-label="Privacy details"
+            aria-label={t('privacyByDesign')}
             style={{ background: '#F4F8F5', borderColor: '#86C9A2', marginBottom: 16 }}
           >
-            <div style={{ fontWeight: 700, marginBottom: 4 }}>Privacy by Design</div>
+            <div style={{ fontWeight: 700, marginBottom: 4 }}>{t('privacyByDesign')}</div>
             <ul style={{ margin: 0, paddingLeft: 18, fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
-              <li>Shelters share only aggregate counts (people served, meal schedule, fridge/freezer capacity).</li>
-              <li>No children’s names, resident identities, or photographs are ever collected.</li>
-              <li>Exact delivery addresses stay hidden from volunteers until a mission is accepted.</li>
+              <li>{t('privacyPoint1')}</li>
+              <li>{t('privacyPoint2')}</li>
+              <li>{t('privacyPoint3')}</li>
             </ul>
           </div>
         )}
@@ -152,7 +152,7 @@ export function RoleSelectionScreen({ lang, onChangeLang, onSelectRole, onOpenOr
             style={{ flex: '1 1 200px' }}
             onClick={() => onSelectRole('donor')}
           >
-            Continue as Donor
+            {t('continueAsDonor')}
           </button>
           <button
             type="button"
@@ -161,7 +161,7 @@ export function RoleSelectionScreen({ lang, onChangeLang, onSelectRole, onOpenOr
             onClick={() => onSelectRole('admin')}
           >
             <ShieldCheck size={17} aria-hidden="true" />
-            <span>Open Admin workspace</span>
+            <span>{t('openAdminWorkspace')}</span>
           </button>
         </div>
       </section>
@@ -170,6 +170,7 @@ export function RoleSelectionScreen({ lang, onChangeLang, onSelectRole, onOpenOr
 }
 
 export function OrgVerificationScreen({ onBack, onComplete }) {
+  const { t } = useLanguage();
   const [uploaded, setUploaded] = useState(true);
   const [submitted, setSubmitted] = useState(false);
 
@@ -179,34 +180,34 @@ export function OrgVerificationScreen({ onBack, onComplete }) {
         <div>
           <button type="button" className="btn btn-secondary btn-sm" onClick={onBack} style={{ marginBottom: 10 }}>
             <ChevronLeft size={16} aria-hidden="true" />
-            <span>Back to Role Selection</span>
+            <span>{t('backToRoleSelection')}</span>
           </button>
-          <h1 className="page-title">Register organisation</h1>
-          <p className="page-subtitle">Shelters & welfare centres · Step 3 of 4</p>
+          <h1 className="page-title">{t('registerOrgTitle')}</h1>
+          <p className="page-subtitle">{t('registerOrgSub')}</p>
         </div>
-        <StatusBadge status={submitted ? 'PENDING' : 'REVIEW'} label={submitted ? 'PENDING REVIEW' : 'STEP 3 OF 4'} />
+        <StatusBadge status={submitted ? 'PENDING' : 'REVIEW'} />
       </div>
 
       <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
         <div className="field-group">
           <label className="field-label" htmlFor="org-name">
-            Organisation name
+            {t('orgNameLabel')}
           </label>
           <input id="org-name" className="input" defaultValue="Hope Shelter" />
         </div>
 
         <div className="field-group">
           <label className="field-label" htmlFor="org-rep">
-            Authorised representative
+            {t('authRepLabel')}
           </label>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <input id="org-rep" className="input" defaultValue="Shalini P. · phone verified ✓" readOnly />
-            <StatusBadge status="ACCEPT" label="OTP Verified" />
+            <StatusBadge status="ACCEPT" label={t('otpVerified')} />
           </div>
         </div>
 
         <div className="field-group">
-          <span className="field-label">Registration / authorisation document</span>
+          <span className="field-label">{t('regDocLabel')}</span>
           <button
             type="button"
             onClick={() => setUploaded(!uploaded)}
@@ -224,10 +225,10 @@ export function OrgVerificationScreen({ onBack, onComplete }) {
               <Upload size={18} color="var(--brand-forest)" aria-hidden="true" />
               <span>
                 <strong style={{ display: 'block' }}>
-                  {uploaded ? 'Social_Services_Reg_SS402.pdf (Attached)' : '+ Upload (PDF or photo)'}
+                  {uploaded ? t('docAttached') : t('uploadDocBtn')}
                 </strong>
                 <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                  Seen only by verification staff — never public
+                  {t('docPrivacyHint')}
                 </span>
               </span>
             </span>
@@ -236,10 +237,9 @@ export function OrgVerificationScreen({ onBack, onComplete }) {
         </div>
 
         <div className="card-muted">
-          <div style={{ fontWeight: 700, marginBottom: 4 }}>Next: capacity profile (Aggregates only)</div>
+          <div style={{ fontWeight: 700, marginBottom: 4 }}>{t('nextCapTitle')}</div>
           <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
-            People served (40), broad age groups, aggregated dietary needs, fridge/freezer space (60 cups), meal
-            schedule. <strong>No names or photos of residents.</strong>
+            {t('nextCapBody')} <strong>{t('nextCapBold')}</strong>
           </p>
         </div>
 
@@ -251,12 +251,10 @@ export function OrgVerificationScreen({ onBack, onComplete }) {
           }}
         >
           <div style={{ fontWeight: 700, marginBottom: 2 }}>
-            {submitted ? 'Submitted — PENDING REVIEW' : 'Status after submit'}
+            {submitted ? t('submittedPendingTitle') : t('statusAfterSubmitTitle')}
           </div>
           <div style={{ fontSize: '0.86rem' }}>
-            {submitted
-              ? 'Verification staff have received your document. You can browse available donations; requests unlock once verified.'
-              : 'PENDING REVIEW. You can browse; requests unlock when verified.'}
+            {submitted ? t('submittedPendingBody') : t('statusAfterSubmitBody')}
           </div>
         </div>
 
@@ -267,7 +265,7 @@ export function OrgVerificationScreen({ onBack, onComplete }) {
             style={{ flex: '1 1 200px' }}
             onClick={() => setSubmitted(true)}
           >
-            {submitted ? 'Submitted for verification ✓' : 'Submit for verification'}
+            {submitted ? t('submittedVerifyBtn') : t('submitVerifyBtn')}
           </button>
           <button
             type="button"
@@ -275,7 +273,7 @@ export function OrgVerificationScreen({ onBack, onComplete }) {
             style={{ flex: '1 1 200px' }}
             onClick={onComplete}
           >
-            Preview recipient workspace
+            {t('previewRecipientBtn')}
           </button>
         </div>
       </div>

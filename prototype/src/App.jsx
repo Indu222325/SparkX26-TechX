@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { UtilityBar } from './components/UtilityBar';
 import { JourneyMapModal } from './components/JourneyMapModal';
+import { useLanguage } from './context/LanguageContext';
 import { RoleSelectionScreen, OrgVerificationScreen } from './screens/OnboardingScreens';
 import {
   DonorDashboardScreen,
@@ -47,9 +48,9 @@ import {
 } from './data/mockData';
 
 export default function App() {
+  const { lang, setLang, t } = useLanguage();
   const [role, setRole] = useState('donor');
   const [screen, setScreen] = useState('wf01'); // Start at WF 01 Role Selection
-  const [lang, setLang] = useState('EN');
   const [lowData, setLowData] = useState(false);
   const [showJourneyMap, setShowJourneyMap] = useState(false);
   const [toast, setToast] = useState(null);
@@ -95,42 +96,42 @@ export default function App() {
   const getNavItems = () => {
     if (role === 'donor') {
       return [
-        { id: 'wf02', label: 'Home', Icon: Home },
-        { id: 'wf03', label: 'Donate', Icon: PlusCircle },
-        { id: 'wf15', label: 'Impact', Icon: BarChart3 },
-        { id: 'wf16a', label: 'Rewards', Icon: Award },
+        { id: 'wf02', label: t('home'), Icon: Home },
+        { id: 'wf03', label: t('donate'), Icon: PlusCircle },
+        { id: 'wf15', label: t('impact'), Icon: BarChart3 },
+        { id: 'wf16a', label: t('rewards'), Icon: Award },
       ];
     }
     if (role === 'recipient' || role === 'household') {
       return [
-        { id: 'wf07', label: 'Home', Icon: Home },
-        { id: 'wf08', label: 'Request', Icon: ClipboardList },
-        { id: 'wf09', label: 'Status', Icon: CheckCircle2 },
-        { id: 'wf10', label: 'Delivery', Icon: Compass },
+        { id: 'wf07', label: t('home'), Icon: Home },
+        { id: 'wf08', label: t('request'), Icon: ClipboardList },
+        { id: 'wf09', label: t('status'), Icon: CheckCircle2 },
+        { id: 'wf10', label: t('delivery'), Icon: Compass },
       ];
     }
     if (role === 'volunteer') {
       return [
-        { id: 'wf11', label: 'Missions', Icon: Compass },
-        { id: 'wf12', label: 'Active', Icon: ClipboardList },
-        { id: 'wf16b', label: 'Rewards', Icon: Award },
-        { id: 'wf15', label: 'Impact', Icon: BarChart3 },
+        { id: 'wf11', label: t('missions'), Icon: Compass },
+        { id: 'wf12', label: t('active'), Icon: ClipboardList },
+        { id: 'wf16b', label: t('rewards'), Icon: Award },
+        { id: 'wf15', label: t('impact'), Icon: BarChart3 },
       ];
     }
     return [
-      { id: 'wf17', label: 'Queue', Icon: ShieldCheck },
-      { id: 'wf15', label: 'Impact', Icon: BarChart3 },
-      { id: 'wf01b', label: 'Org Verify', Icon: CheckCircle2 },
+      { id: 'wf17', label: t('queue'), Icon: ShieldCheck },
+      { id: 'wf15', label: t('impact'), Icon: BarChart3 },
+      { id: 'wf01b', label: t('orgVerify'), Icon: CheckCircle2 },
     ];
   };
 
   const navItems = getNavItems();
   const workspaceRoles = [
-    { id: 'donor', label: 'Donor', description: 'Share surplus food', Icon: Store },
-    { id: 'recipient', label: 'Recipient', description: 'Receive safely', Icon: HeartHandshake },
-    { id: 'volunteer', label: 'Volunteer', description: 'Deliver food', Icon: Bike },
-    { id: 'household', label: 'Household', description: 'Request for family', Icon: Home },
-    { id: 'admin', label: 'Admin', description: 'Review & moderate', Icon: ShieldCheck },
+    { id: 'donor', label: t('role_donor'), description: t('role_donor_desc'), Icon: Store },
+    { id: 'recipient', label: t('role_recipient'), description: t('role_recipient_desc'), Icon: HeartHandshake },
+    { id: 'volunteer', label: t('role_volunteer'), description: t('role_volunteer_desc'), Icon: Bike },
+    { id: 'household', label: t('role_household'), description: t('role_household_desc'), Icon: Home },
+    { id: 'admin', label: t('role_admin'), description: t('role_admin_desc'), Icon: ShieldCheck },
   ];
 
   const renderScreen = () => {
@@ -357,7 +358,7 @@ export default function App() {
         <aside className="desktop-sidebar" aria-label="Primary navigation">
           {screen === 'wf01' ? (
             <div className="sidebar-card workspace-picker">
-              <div className="sidebar-section-title">Choose workspace</div>
+              <div className="sidebar-section-title">{t('chooseWorkspace')}</div>
               <nav className="workspace-role-list">
                 {workspaceRoles.map(({ id, label, description, Icon }) => (
                   <button
@@ -377,7 +378,7 @@ export default function App() {
             </div>
           ) : (
             <div className="sidebar-card">
-              <div className="sidebar-section-title">Workspace · {role}</div>
+              <div className="sidebar-section-title">{t('workspaceLabel')} · {t(`role_${role}`)}</div>
               <nav className="nav-list">
                 {navItems.map(({ id, label, Icon }) => (
                   <button
@@ -399,13 +400,13 @@ export default function App() {
 
           {screen !== 'wf01' && (
             <div className="sidebar-card">
-              <div className="sidebar-section-title">Quick Jump</div>
+              <div className="sidebar-section-title">{t('quickJump')}</div>
               <button
                 type="button"
                 className="btn btn-secondary btn-sm btn-full"
                 onClick={() => setShowJourneyMap(true)}
               >
-                Journey map
+                {t('journeyMap')}
               </button>
               <button
                 type="button"
@@ -413,7 +414,7 @@ export default function App() {
                 style={{ marginTop: 8 }}
                 onClick={() => setScreen('wf01')}
               >
-                Switch role
+                {t('switchRole')}
               </button>
             </div>
           )}
@@ -421,8 +422,8 @@ export default function App() {
           <div className="sidebar-account">
             <span className="sidebar-account-avatar">{role.charAt(0).toUpperCase()}</span>
             <span>
-              <strong>{role.charAt(0).toUpperCase() + role.slice(1)} workspace</strong>
-              <small>Colombo network</small>
+              <strong>{t(`role_${role}`)} {t('workspaceSuffix')}</strong>
+              <small>{t('colomboNetwork')}</small>
             </span>
           </div>
         </aside>

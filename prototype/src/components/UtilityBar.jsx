@@ -11,13 +11,14 @@ import {
   Check,
 } from 'lucide-react';
 import { SharewiseLogo } from './SharewiseLogo';
+import { useLanguage } from '../context/LanguageContext';
 
-const ROLES = [
-  { id: 'donor', label: 'Donor', description: 'Share surplus food', Icon: Store },
-  { id: 'recipient', label: 'Recipient', description: 'Receive safely', Icon: HeartHandshake },
-  { id: 'volunteer', label: 'Volunteer', description: 'Deliver food', Icon: Bike },
-  { id: 'household', label: 'Household', description: 'Request for family', Icon: Home },
-  { id: 'admin', label: 'Admin', description: 'Review & moderate', Icon: ShieldCheck },
+const ROLE_DEFS = [
+  { id: 'donor', Icon: Store },
+  { id: 'recipient', Icon: HeartHandshake },
+  { id: 'volunteer', Icon: Bike },
+  { id: 'household', Icon: Home },
+  { id: 'admin', Icon: ShieldCheck },
 ];
 
 export function UtilityBar({
@@ -30,9 +31,17 @@ export function UtilityBar({
   onGoHome,
   onOpenJourneyMap,
 }) {
+  const { t } = useLanguage();
   const [roleMenuOpen, setRoleMenuOpen] = useState(false);
   const dropdownRef = useRef(null);
   const triggerRef = useRef(null);
+
+  const ROLES = ROLE_DEFS.map(({ id, Icon }) => ({
+    id,
+    Icon,
+    label: t(`role_${id}`),
+    description: t(`role_${id}_desc`),
+  }));
 
   const currentRole = ROLES.find((r) => r.id === activeRole) || ROLES[0];
   const CurrentRoleIcon = currentRole.Icon;
@@ -79,7 +88,7 @@ export function UtilityBar({
           <SharewiseLogo compact />
         </button>
         <span className="utility-badge" title="Sharewise workspace">
-          Colombo network
+          {t('networkBadge')}
         </span>
       </div>
 
@@ -116,7 +125,7 @@ export function UtilityBar({
 
           {roleMenuOpen && (
             <div className="mobile-role-menu" role="menu" aria-label="Workspace roles">
-              <div className="mobile-role-menu-header">Switch workspace</div>
+              <div className="mobile-role-menu-header">{t('switchWorkspace')}</div>
               {ROLES.map(({ id, label, description, Icon }) => {
                 const isSelected = activeRole === id;
                 return (
@@ -162,20 +171,20 @@ export function UtilityBar({
           className={`utility-icon-btn ${lowData ? 'active' : ''}`}
           onClick={onToggleLowData}
           aria-pressed={lowData}
-          title="Low-data display mode"
+          title={t('lowDataShort')}
         >
           <WifiOff size={14} aria-hidden="true" />
-          <span>{lowData ? 'Low-Data ON' : 'Low-Data'}</span>
+          <span>{lowData ? t('lowDataOn') : t('lowDataShort')}</span>
         </button>
 
         <button
           type="button"
           className="utility-icon-btn"
           onClick={onOpenJourneyMap}
-          title="Open journey map"
+          title={t('journeyMap')}
         >
           <Map size={14} aria-hidden="true" />
-          <span>Journey map</span>
+          <span>{t('journeyMap')}</span>
         </button>
       </div>
     </header>
