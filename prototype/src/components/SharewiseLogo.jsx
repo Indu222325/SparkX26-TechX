@@ -1,25 +1,24 @@
 import React from 'react';
-import { Leaf } from 'lucide-react';
+import logoImg from '../assets/sharewise-logo.png';
 
 export function SharewiseLogo({ compact = false }) {
+  const size = compact ? 34 : 42;
   return (
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-      <span
-        aria-hidden="true"
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
+      <img
+        src={logoImg}
+        alt="Sharewise logo"
+        width={size}
+        height={size}
         style={{
-          width: compact ? 28 : 34,
-          height: compact ? 28 : 34,
+          width: size,
+          height: size,
+          objectFit: 'contain',
           borderRadius: 10,
-          background: 'linear-gradient(135deg, #6AB04C 0%, #113B2B 100%)',
-          display: 'inline-flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          color: '#fff',
           flexShrink: 0,
+          display: 'block',
         }}
-      >
-        <Leaf size={compact ? 16 : 19} />
-      </span>
+      />
       <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.1 }}>
         <span style={{ fontWeight: 800, letterSpacing: '-0.02em', fontSize: compact ? '0.98rem' : '1.15rem' }}>
           Sharewise
