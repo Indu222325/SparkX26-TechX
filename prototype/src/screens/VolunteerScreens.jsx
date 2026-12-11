@@ -241,7 +241,7 @@ export function PickupVerificationScreen({ mission, onBack, onConfirmPickup }) {
   const [chilledOk, setChilledOk] = useState(true);
   const [pinEntered, setPinEntered] = useState(mission.pickupPin);
 
-  const canConfirm = packagingOk && chilledOk && pinEntered.trim().length >= 5;
+  const canConfirm = packagingOk && chilledOk && pinEntered.trim() === mission.pickupPin;
 
   return (
     <div style={{ maxWidth: 680, margin: '0 auto' }}>
