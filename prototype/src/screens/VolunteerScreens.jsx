@@ -440,7 +440,7 @@ export function DeliveryVerificationScreen({ mission, pickedUpQty, onBack, onCon
         <button
           type="button"
           className="btn btn-primary btn-full"
-          onClick={() => onConfirmDelivery(receivedQty, isPartial ? partialReason : null)}
+          disabled={   pinEntered.trim() !== mission.deliveryPin ||   receivedQty > pickedUpQty ||   (receivedQty < pickedUpQty && !isPartial) } onClick={() => onConfirmDelivery(receivedQty, isPartial ? partialReason : null)}
         >
           {t('confirmDeliveryBtn')}
         </button>
