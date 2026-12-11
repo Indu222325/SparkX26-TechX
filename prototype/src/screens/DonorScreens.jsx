@@ -507,7 +507,7 @@ export function FoodSafetyReviewScreen({ donation, onUpdateDonation, onEdit, onC
             type="button"
             className="btn btn-primary"
             style={{ flex: '1 1 220px' }}
-            disabled={safety.outcome === 'REJECT'}
+            disabled={['REJECT', 'REVIEW'].includes(safety.outcome)}
             onClick={onContinue}
           >
             <span>{safety.outcome === 'REJECT' ? 'Blocked by Safety Gate' : 'Find recipients'}</span>
