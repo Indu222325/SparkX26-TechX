@@ -368,13 +368,31 @@ export function DeliveryVerificationScreen({ mission, pickedUpQty, onBack, onCon
           <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
             Ask the recipient to open their 6-digit code, then scan or enter it
           </div>
-          <div className="pin-row" <input   type="text"   inputMode="numeric"   maxLength={6}   className="input num"   aria-label="Delivery verification PIN"   value={pinEntered}   onChange={(e) =>     setPinEntered(e.target.value.replace(/\D/g, ''))   } />  {pinEntered !== mission.deliveryPin && (   <p role="alert" style={{ color: "red" }}>     Incorrect PIN. Please try again.   </p> )}>
-            {pinEntered.split('').slice(0, 6).map((digit, idx) => (
-              <div key={idx} className="pin-box">
-                {digit}
-              </div>
-            ))}
-          </div>
+          <div className="pin-row" aria-label="Recipient delivery PIN">
+  {pinEntered.split('').slice(0, 6).map((digit, idx) => (
+    <div key={idx} className="pin-box">
+      {digit}
+    </div>
+  ))}
+</div>
+
+<input
+  type="text"
+  inputMode="numeric"
+  maxLength={6}
+  className="input num"
+  aria-label="Delivery verification PIN"
+  value={pinEntered}
+  onChange={(e) =>
+    setPinEntered(e.target.value.replace(/\D/g, ''))
+  }
+/>
+
+{pinEntered !== mission.deliveryPin && (
+  <p role="alert" style={{ color: "red" }}>
+    Incorrect PIN. Please try again.
+  </p>
+)}
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
